@@ -165,12 +165,12 @@
 <body>
 <div id="app"></div>
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" aria-hidden="true">
-  <div class="top"><h2>صرف جديد</h2><button class="x" id="closeSheet" aria-label="إغلاق">&times;</button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true" inert>
+  <div class="top"><h2 id="sheetTitle">صرف جديد</h2><button class="x" id="closeSheet" type="button" aria-label="إغلاق">&times;</button></div>
   <input id="amount" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="0" aria-label="المبلغ">
   <div class="cats" id="cats"></div>
 </div>
-<div class="toast" id="toast"><span id="toastText"></span><button id="undo">تراجع</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="undo" type="button">تراجع</button></div>
 <input type="file" id="fileIn" accept="application/json,.json" class="hidden">
 
 <script>
@@ -194,8 +194,13 @@
       .replace(/[\u066C,\u060C\s]/g, '');
   }
   function readAmount(raw){
-    var str = toLatinDigits(raw).replace(/[^\d.]/g, '');
-    if(!str) return { v:0 };
+    var text = String(raw === null || raw === undefined ? '' : raw);
+    // "1e9" strips down to "19" and a minus sign would vanish: both would be
+    // saved as a silently wrong number, so refuse them instead of guessing.
+    if(/\d[eE][-+]?\d/.test(text) || /[-\u2212\u2013]/.test(text)) return { v:0, bad:true };
+    var str = toLatinDigits(text).replace(/[^\d.]/g, '');
+    if((str.match(/\./g) || []).length > 1) return { v:0, bad:true };
+    if(!str || str === '.') return { v:0 };
     var v = parseFloat(str);
     if(!isFinite(v)) return { v:0, big:true };
     v = Math.round(v * 100) / 100;
@@ -393,7 +398,7 @@
     var inp = document.getElementById('allowIn');
     document.getElementById('startBtn').addEventListener('click', function(){
       var parsed = readAmount(inp.value);
-      if(!parsed.v){ inp.focus(); return; }
+      if(!parsed.v){ inp.focus(); showToast(parsed.big ? 'الرقم ده كبير أوي' : (parsed.bad ? 'الرقم مش مفهوم' : 'اكتب المرتب الأول')); return; }
       save({ v:1, allowance:parsed.v, firstWeek: dayKey(startOfWeek(new Date())), txs: [] });
       render();
     });
@@ -401,18 +406,25 @@
   }
 
   /* ---------- add expense ---------- */
+  var sheetOpen = false;
   function openSheet(){
     amountEl.value = '';
     buildCats();
     scrim.classList.add('on');
     sheet.classList.add('on');
+    sheet.inert = false;
     sheet.setAttribute('aria-hidden', 'false');
+    sheetOpen = true;
     setTimeout(function(){ amountEl.focus(); }, 60);
   }
   function closeSheet(){
     scrim.classList.remove('on');
     sheet.classList.remove('on');
     sheet.setAttribute('aria-hidden', 'true');
+    sheet.inert = true;
+    sheetOpen = false;
+    var fab = document.getElementById('fab');
+    if(fab) fab.focus();
   }
   function buildCats(){
     catsEl.innerHTML = '';
@@ -430,7 +442,7 @@
     var parsed = readAmount(amountEl.value);
     if(!parsed.v){
       amountEl.focus();
-      if(parsed.big) showToast('المبلغ ده كبير أوي');
+      showToast(parsed.big ? 'المبلغ ده كبير أوي' : (parsed.bad ? 'الرقم مش مفهوم' : 'اكتب المبلغ الأول'));
       return;
     }
     var v = parsed.v;
@@ -442,13 +454,14 @@
     lastAdded = tx;
     closeSheet();
     render();
-    showToast('اتسجل ' + money(v) + ' ج.م — ' + CATS[catIdx]);
+    showToast('اتسجل ' + money(v) + ' ج.م — ' + CATS[catIdx], true);
   }
-  function showToast(text){
+  function showToast(text, undoable){
     toastText.textContent = text;
+    undoBtn.style.display = undoable ? '' : 'none';
     toast.classList.add('on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(hideToast, 4500);
+    toastTimer = setTimeout(hideToast, undoable ? 4500 : 2600);
   }
   function hideToast(){ toast.classList.remove('on'); lastAdded = null; }
   undoBtn.addEventListener('click', function(){
@@ -462,6 +475,9 @@
     render();
   });
   document.getElementById('closeSheet').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && sheetOpen){ e.preventDefault(); closeSheet(); }
+  });
   scrim.addEventListener('click', closeSheet);
   amountEl.addEventListener('keydown', function(e){
     if(e.key === 'Enter'){ e.preventDefault(); amountEl.blur(); }
@@ -519,7 +535,7 @@
     var inp = document.getElementById('allowIn');
     document.getElementById('saveAllow').addEventListener('click', function(){
       var parsed = readAmount(inp.value);
-      if(!parsed.v){ inp.focus(); return; }
+      if(!parsed.v){ inp.focus(); showToast(parsed.big ? 'الرقم ده كبير أوي' : (parsed.bad ? 'الرقم مش مفهوم' : 'اكتب المرتب الأول')); return; }
       state = load();
       state.allowance = parsed.v;
       save(state);
@@ -551,6 +567,7 @@
   window.APP = {
     CATS: CATS, compute: compute, money: money, dayKey: dayKey, startOfWeek: startOfWeek,
     load: load, save: save, render: render, commit: commit, openSheet: openSheet,
+    readAmount: readAmount, normalize: normalize,
     getState: function(){ return load(); }
   };
 })();
