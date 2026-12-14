@@ -1,5 +1,5 @@
 /* مصروفي - offline shell. Bump CACHE on every change. */
-var CACHE = 'mousrafi-v1';
+var CACHE = 'mousrafi-v2';
 var ASSETS = [
   './',
   './index.html',
@@ -29,6 +29,27 @@ self.addEventListener('fetch', function(e){
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Opening the app: ask the network first, so a new version shows up on the
+  // next open instead of being pinned by the cache. Offline falls back to the
+  // cached shell.
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(function(res){
+        if (res && res.status === 200 && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE).then(function(c){ c.put('./index.html', copy); }).catch(function(){});
+        }
+        return res;
+      }).catch(function(){
+        return caches.match(req, { ignoreSearch: true }).then(function(hit){
+          return hit || caches.match('./index.html');
+        });
+      })
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function(hit){
       if (hit) return hit;
