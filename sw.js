@@ -1,5 +1,5 @@
 /* مصروفي - offline shell. Bump CACHE on every change. */
-var CACHE = 'mousrafi-v3';
+var CACHE = 'mousrafi-v4';
 var ASSETS = [
   './',
   './index.html',

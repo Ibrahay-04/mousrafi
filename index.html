@@ -157,6 +157,78 @@
   }
   .toast.on{opacity:1;transform:translateY(0);pointer-events:auto}
   .toast button{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;padding:4px}
+  /* v4: report button, chips, note */
+  .reportBtn{
+    margin-top:14px;width:100%;height:48px;border-radius:16px;cursor:pointer;
+    background:linear-gradient(180deg,rgba(61,220,151,.14),rgba(61,220,151,.05));
+    border:1px solid rgba(61,220,151,.28);color:#cdf6e3;font:inherit;font-size:14.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .reportBtn:active{transform:translateY(1px)}
+  .chips{display:flex;gap:8px;margin-top:10px}
+  .chip{
+    flex:1;height:40px;border-radius:13px;background:var(--card);border:1px solid var(--line);
+    color:var(--text);font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;
+    font-variant-numeric:tabular-nums;
+  }
+  .chip:active{background:rgba(61,220,151,.16);border-color:rgba(61,220,151,.45)}
+  #note{
+    width:100%;margin-top:10px;background:#0e1113;border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;color:var(--text);font:inherit;font-size:13.5px;outline:none;
+  }
+  #note::placeholder{color:#5b656b}
+  #note:focus{border-color:rgba(61,220,151,.35)}
+  /* v4: weekly report screen */
+  .rep{padding-top:18px}
+  .repTop{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .repTop button{
+    flex:1;min-width:0;
+    background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;
+    font-size:11.5px;font-weight:600;border-radius:12px;padding:9px 4px;cursor:pointer;white-space:nowrap;
+  }
+  .repTop button:disabled{opacity:.32}
+  .repTitle{flex:1;text-align:center;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin-top:12px}
+  .cardTitle{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+  .score{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .score .pct{font-size:36px;font-weight:750;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .score .sublbl{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .badge{font-size:12px;font-weight:700;border-radius:999px;padding:7px 11px;white-space:nowrap}
+  .badge.good{background:rgba(61,220,151,.14);color:#7ef0bb}
+  .badge.mid{background:rgba(255,207,92,.14);color:#ffd97a}
+  .badge.bad{background:rgba(255,138,122,.14);color:#ffb3a8}
+  .donutWrap{display:flex;gap:16px;align-items:center}
+  .legend{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .lg{display:flex;align-items:center;gap:7px;font-size:12.5px;min-width:0}
+  .lg .dot{width:9px;height:9px;border-radius:3px;flex:none}
+  .lg .nm{color:var(--text);white-space:nowrap}
+  .lg .amt{margin-inline-start:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hl{display:flex;gap:8px;font-size:12.8px;line-height:1.65;padding:9px 0;border-top:1px solid var(--line);color:#dfe6e9}
+  .hl:first-child{border-top:0;padding-top:0}
+  .hl:last-child{padding-bottom:0}
+  .logRow{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+  .logRow:first-child{border-top:0;padding-top:0}
+  .logRow .m{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .logRow .m.in{color:var(--accent)}
+  .logRow .meta{flex:1;min-width:0}
+  .logRow .nm{font-size:12.8px;color:var(--text)}
+  .logRow .sub{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .logRow .del{background:none;border:0;color:#6f787d;font-size:15px;cursor:pointer;padding:6px 4px;flex:none}
+  .bigBtn{
+    width:100%;margin-top:12px;height:48px;border-radius:14px;background:var(--card);
+    border:1px solid var(--line);color:var(--text);font:inherit;font-size:14px;font-weight:650;cursor:pointer;
+  }
+  .bigBtn:active{background:var(--card-2)}
+  .empty{font-size:12.5px;color:var(--muted);line-height:1.7}
+  .reminder{
+    margin-top:14px;display:flex;align-items:center;gap:10px;
+    background:rgba(255,207,92,.08);border:1px solid rgba(255,207,92,.24);
+    border-radius:14px;padding:11px 13px;font-size:12.3px;line-height:1.6;color:#f0dda8;
+  }
+  .reminder button{
+    background:none;border:0;color:#ffd97a;font:inherit;font-size:12.3px;font-weight:700;
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;white-space:nowrap;
+  }
   .hidden{display:none !important}
   .warn{
     margin-top:16px;background:rgba(255,138,122,.10);border:1px solid rgba(255,138,122,.3);
@@ -170,7 +242,15 @@
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true" inert>
   <div class="top"><h2 id="sheetTitle">صرف جديد</h2><button class="x" id="closeSheet" type="button" aria-label="إغلاق">&times;</button></div>
   <input id="amount" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="0" aria-label="المبلغ">
+  <div class="chips" id="chips">
+    <button class="chip" type="button" data-add="10">+10</button>
+    <button class="chip" type="button" data-add="20">+20</button>
+    <button class="chip" type="button" data-add="50">+50</button>
+    <button class="chip" type="button" data-add="100">+100</button>
+  </div>
+  <input id="note" type="text" maxlength="40" autocomplete="off" placeholder="تفاصيل اختيارية (مثلاً: غداء، مواصلات الجامعة)..." aria-label="ملاحظة اختيارية">
   <div class="cats" id="cats"></div>
+  <button class="bigBtn hidden" id="incBtn" type="button">إضافة للأسبوع</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="undo" type="button">تراجع</button></div>
 <input type="file" id="fileIn" accept="application/json,.json" class="hidden">
@@ -255,11 +335,35 @@
       var d = validDay(t.d);
       var a = (typeof t.a === 'number' && isFinite(t.a)) ? Math.round(t.a * 100) / 100 : 0;
       if(!d || !(a > 0) || a > MAX_AMOUNT) continue;
-      var c = t.c | 0;
-      if(c < 0 || c >= CATS.length) c = 0;   // a stale category in a backup must not break the list
-      txs.push({ id:String(t.id || Math.random().toString(36).slice(2)), d:d, a:a, c:c });
+      var isInc = (t.type === 'income');
+      var c = isInc ? -1 : (t.c | 0);
+      if(!isInc && (c < 0 || c >= CATS.length)) c = 0;   // a stale category in a backup must not break the list
+      var tx = { id:String(t.id || Math.random().toString(36).slice(2)), d:d, a:a, c:c };
+      // v4 fields are optional on purpose: a v1-v3 backup carries neither, and must load untouched
+      if(isInc) tx.type = 'income';
+      if(typeof t.n === 'string' && t.n.trim()) tx.n = t.n.trim().slice(0, 40);
+      txs.push(tx);
     }
-    return { v:(s.v|0) || 1, allowance:Math.round(s.allowance * 100) / 100, firstWeek:first, txs:txs };
+    // allowance rates: newest rate whose fromWeek is on/before a week wins, older weeks keep the old number
+    var rates = [];
+    if(Array.isArray(s.rates)){
+      for(var j = 0; j < s.rates.length; j++){
+        var r = s.rates[j];
+        if(!r || typeof r !== 'object') continue;
+        var rw = validDay(r.fromWeek);
+        var ra = (typeof r.amount === 'number' && isFinite(r.amount)) ? Math.round(r.amount * 100) / 100 : 0;
+        if(!rw || !(ra > 0) || ra > MAX_AMOUNT) continue;
+        rates.push({ fromWeek:rw, amount:ra });
+      }
+      rates.sort(function(a, b){ return a.fromWeek < b.fromWeek ? -1 : (a.fromWeek > b.fromWeek ? 1 : 0); });
+      var clean = [];
+      for(var k = 0; k < rates.length; k++){
+        if(clean.length && clean[clean.length - 1].fromWeek === rates[k].fromWeek) clean[clean.length - 1] = rates[k];
+        else clean.push(rates[k]);
+      }
+      rates = clean;
+    }
+    return { v:(s.v|0) || 2, allowance:Math.round(s.allowance * 100) / 100, firstWeek:first, txs:txs, rates:rates };
   }
 
   /* ---------- dates ---------- */
@@ -289,6 +393,45 @@
   }
 
   /* ---------- the numbers ---------- */
+  // The allowance for one week: the newest rate that started on or before that
+  // week. Weeks that finished before an edit keep the number they were lived
+  // with, so a raise never rewrites history.
+  function allowanceC(s, weekKey){
+    var base = Math.round(s.allowance * 100);
+    var list = s.rates || [];
+    for(var i = 0; i < list.length; i++){ if(list[i].fromWeek <= weekKey) base = Math.round(list[i].amount * 100); }
+    return base;
+  }
+
+  // Everything one week contains, in piastres (whole cents) so float error
+  // cannot lose a pound anywhere in the report.
+  function weekStats(s, weekKey){
+    var start = parseDay(weekKey);
+    var end = dayKey(addDays(start, 6));
+    var dailyC = [0, 0, 0, 0, 0, 0, 0], catC = [0, 0, 0, 0, 0];
+    var spentC = 0, incomeC = 0, list = [];
+    for(var i = 0; i < s.txs.length; i++){
+      var t = s.txs[i];
+      if(t.d < weekKey || t.d > end) continue;
+      list.push(t);
+      var aC = Math.round(t.a * 100);
+      if(t.type === 'income'){ incomeC += aC; continue; }
+      spentC += aC;
+      var idx = Math.round((parseDay(t.d) - start) / DAY);
+      if(idx >= 0 && idx < 7) dailyC[idx] += aC;
+      var ci = t.c | 0;
+      if(ci < 0 || ci >= CATS.length) ci = CATS.length - 1;
+      catC[ci] += aC;
+    }
+    var allowC = allowanceC(s, weekKey);
+    return {
+      key:weekKey, start:start, end:addDays(start, 6),
+      allowC:allowC, spentC:spentC, incomeC:incomeC,
+      remainingC:allowC + incomeC - spentC,
+      dailyC:dailyC, catC:catC, txs:list
+    };
+  }
+
   function compute(s, now){
     now = now || new Date();
     var first = parseDay(s.firstWeek);
@@ -296,32 +439,20 @@
     var weeks = Math.round((curStart - first) / (7 * DAY));
     if(weeks < 0) weeks = 0;
 
-    var curKey = dayKey(curStart);
-    var curEndKey = dayKey(addDays(curStart, 6));
-    // work in piastres (whole cents) so float error cannot lose a pound
-    var allowC = Math.round(s.allowance * 100);
-    var spentThisWeekC = 0, spentBeforeC = 0;
-    for(var i = 0; i < s.txs.length; i++){
-      var t = s.txs[i];
-      if(t.d < s.firstWeek) continue;          // before the tracker started
-      if(t.d > curEndKey) continue;            // dated after this week: it counts in its own week
-      var aC = Math.round(t.a * 100);
-      if(t.d >= curKey) spentThisWeekC += aC;  // this week
-      else spentBeforeC += aC;
-    }
+    // banked: what every finished week actually left over, each at its own rate
+    var bankedC = 0;
+    var cap = weeks > 2600 ? 2600 : weeks;
+    for(var w = 0; w < cap; w++) bankedC += weekStats(s, dayKey(addDays(first, w * 7))).remainingC;
 
-    var savedC = allowC * weeks - spentBeforeC;      // banked from finished weeks
-    var remainingC = allowC + savedC - spentThisWeekC;
+    var cur = weekStats(s, dayKey(curStart));
+    var remainingC = bankedC + cur.remainingC;
     var daysLeft = 7 - daysSinceSat(now);            // today counts, never 0
     var perDay = remainingC > 0 ? Math.floor(remainingC / (daysLeft * 100)) : 0;
-    var saved = savedC / 100;
-    var remaining = remainingC / 100;
-    var spentThisWeek = spentThisWeekC / 100;
 
     return {
-      weeks: weeks, daysLeft: daysLeft, remaining: remaining, perDay: perDay,
-      saved: saved, spentThisWeek: spentThisWeek, curStart: curStart,
-      curEnd: addDays(curStart, 6)
+      weeks:weeks, daysLeft:daysLeft, remaining:remainingC / 100, perDay:perDay,
+      saved:bankedC / 100, spentThisWeek:cur.spentC / 100, incomeThisWeek:cur.incomeC / 100,
+      curStart:curStart, curEnd:addDays(curStart, 6), cur:cur
     };
   }
 
@@ -373,21 +504,45 @@
           '<div class="stat hero2"><div class="k">تقدر تصرف النهاردة</div><div class="v">' + money(c.perDay) + ' <small>ج.م</small></div></div>' +
         '</section>' +
         '<section class="saved"><span class="k">وفّرت من الأول</span><span class="v">' + money(c.saved) + '<small>ج.م</small></span></section>' +
+        '<button class="reportBtn" id="btnReport" type="button">📊 تقريري الأسبوعي</button>' +
+        backupBar(state) +
         '<footer class="tools">' +
           '<button id="btnExport">تصدير نسخة</button>' +
           '<button id="btnImport">استيراد</button>' +
-          '<button id="btnAllow">تعديل المرتب (' + money(state.allowance) + ')</button>' +
+          '<button id="btnIncome">+ دخل إضافي</button>' +
+          '<button id="btnAllow">تعديل المرتب (' + money(allowanceC(state, dayKey(c.curStart)) / 100) + ')</button>' +
         '</footer>' +
         '</div>' +
       '</div>' +
       '<button class="fab" id="fab"><span class="plus">+</span> صرف</button>';
 
-    document.getElementById('fab').addEventListener('click', openSheet);
+    document.getElementById('fab').addEventListener('click', function(){ openSheet('expense'); });
+    document.getElementById('btnReport').addEventListener('click', function(){ openReport(0); });
+    document.getElementById('btnIncome').addEventListener('click', function(){ openSheet('income'); });
     document.getElementById('btnExport').addEventListener('click', doExport);
     document.getElementById('btnImport').addEventListener('click', function(){
       document.getElementById('fileIn').click();
     });
     document.getElementById('btnAllow').addEventListener('click', editAllowance);
+    var bk = document.getElementById('backupNow');
+    if(bk) bk.addEventListener('click', doExport);
+  }
+
+  /* ---------- quiet backup reminder ---------- */
+  // Only when the data has grown worth losing and the last copy is stale.
+  function lastExportAt(){
+    try{ var v = parseInt(localStorage.getItem('money.lastExport'), 10); return isFinite(v) ? v : 0; }catch(e){ return 0; }
+  }
+  function markExported(){
+    try{ localStorage.setItem('money.lastExport', String(Date.now())); }catch(e){}
+  }
+  function backupBar(s){
+    if(!s || s.txs.length <= 15) return '';
+    var last = lastExportAt();
+    var since = last ? (Date.now() - last) : (Date.now() - parseDay(s.firstWeek).getTime());
+    if(since < 14 * DAY) return '';
+    return '<div class="reminder"><span>عدّى أكتر من أسبوعين من غير نسخة احتياطية.</span>' +
+           '<button id="backupNow" type="button">اعمل نسخة</button></div>';
   }
 
   function renderSetup(){
@@ -411,9 +566,27 @@
 
   /* ---------- add expense ---------- */
   var sheetOpen = false;
-  function openSheet(){
+  var sheetMode = 'expense';
+  var noteEl = document.getElementById('note');
+  var incBtn = document.getElementById('incBtn');
+  var sheetTitleEl = document.getElementById('sheetTitle');
+  function openSheet(mode){
+    sheetMode = (mode === 'income') ? 'income' : 'expense';
     amountEl.value = '';
-    buildCats();
+    noteEl.value = '';
+    if(sheetMode === 'income'){
+      sheetTitleEl.textContent = 'دخل إضافي';
+      catsEl.innerHTML = '';
+      catsEl.classList.add('hidden');
+      noteEl.classList.add('hidden');
+      incBtn.classList.remove('hidden');
+    }else{
+      sheetTitleEl.textContent = 'صرف جديد';
+      buildCats();
+      catsEl.classList.remove('hidden');
+      noteEl.classList.remove('hidden');
+      incBtn.classList.add('hidden');
+    }
     scrim.classList.add('on');
     sheet.classList.add('on');
     sheet.inert = false;
@@ -442,6 +615,10 @@
       catsEl.appendChild(b);
     });
   }
+  function readNote(){
+    var n = String(noteEl.value || '').trim();
+    return n ? n.slice(0, 40) : '';
+  }
   function commit(catIdx){
     var parsed = readAmount(amountEl.value);
     if(!parsed.v){
@@ -453,6 +630,8 @@
     state = load();
     if(!state) return;
     var tx = { id: Math.random().toString(36).slice(2), d: dayKey(new Date()), a: v, c: catIdx };
+    var n = readNote();
+    if(n) tx.n = n;
     state.txs.push(tx);
     save(state);
     lastAdded = tx;
@@ -460,6 +639,35 @@
     render();
     showToast('اتسجل ' + money(v) + ' ج.م — ' + CATS[catIdx], true);
   }
+  // Extra income lifts this week only; the weekly allowance itself is untouched.
+  function commitIncome(){
+    var parsed = readAmount(amountEl.value);
+    if(!parsed.v){
+      amountEl.focus();
+      showToast(parsed.big ? 'المبلغ ده كبير أوي' : (parsed.bad ? 'الرقم مش مفهوم' : 'اكتب المبلغ الأول'));
+      return;
+    }
+    state = load();
+    if(!state) return;
+    var tx = { id: Math.random().toString(36).slice(2), d: dayKey(new Date()), a: parsed.v, c: -1, type: 'income' };
+    state.txs.push(tx);
+    save(state);
+    lastAdded = tx;
+    closeSheet();
+    render();
+    showToast('اتضاف ' + money(parsed.v) + ' ج.م دخل للأسبوع ده', true);
+  }
+  incBtn.addEventListener('click', commitIncome);
+  // Quick chips: add to whatever is already typed, never replace it.
+  document.getElementById('chips').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if(!b) return;
+    var add = parseFloat(b.getAttribute('data-add')) || 0;
+    var cur = readAmount(amountEl.value).v || 0;
+    var next = Math.round((cur + add) * 100) / 100;
+    amountEl.value = String(next);
+    amountEl.focus();
+  });
   function showToast(text, undoable){
     toastText.textContent = text;
     undoBtn.style.display = undoable ? '' : 'none';
@@ -491,7 +699,7 @@
   function doExport(){
     state = load();
     if(!state) return;
-    var payload = JSON.stringify({ app:'mousrafi', v:1, exportedAt:new Date().toISOString(), allowance:state.allowance, firstWeek:state.firstWeek, txs:state.txs }, null, 1);
+    var payload = JSON.stringify({ app:'mousrafi', v:2, exportedAt:new Date().toISOString(), allowance:state.allowance, firstWeek:state.firstWeek, rates:state.rates, txs:state.txs }, null, 1);
     var blob = new Blob([payload], { type:'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -500,6 +708,7 @@
     document.body.appendChild(a);
     a.click();
     setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+    markExported();
     showToast('اتعمل ملف النسخة الاحتياطية');
   }
   var fileIn = document.getElementById('fileIn');
@@ -512,7 +721,7 @@
       try{
         var data = JSON.parse(String(r.result));
         if(data && typeof data === 'object' && Array.isArray(data.txs)){
-          s = normalize({ allowance:data.allowance, firstWeek:data.firstWeek, txs:data.txs });
+          s = normalize({ allowance:data.allowance, firstWeek:data.firstWeek, txs:data.txs, rates:data.rates });
           if(s) dropped = data.txs.length - s.txs.length;
         }
       }catch(e){}
@@ -537,7 +746,7 @@
     app.innerHTML =
       '<div class="wrap setup">' +
         '<h1>المرتب الأسبوعي</h1>' +
-        '<p>عدّل الرقم لو اتغيّر. الحسابات اللي فاتت هتتعامل بالرقم الجديد من أول أسبوع.</p>' +
+        '<p>عدّل الرقم لو اتغيّر. التعديل بيسري من الأسبوع الحالي، والأسابيع اللي فاتت بتفضل بحسابها القديم.</p>' +
         '<input id="allowIn" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="' + cur + '" aria-label="المرتب الأسبوعي">' +
         '<button class="go" id="saveAllow">حفظ</button>' +
         '<p class="hint"><button id="cancelAllow" style="background:none;border:0;color:#8a9398;font:inherit;text-decoration:underline;padding:0;cursor:pointer">رجوع</button></p>' +
@@ -549,11 +758,239 @@
       var parsed = readAmount(inp.value);
       if(!parsed.v){ inp.focus(); showToast(parsed.big ? 'الرقم ده كبير أوي' : (parsed.bad ? 'الرقم مش مفهوم' : 'اكتب المرتب الأول')); return; }
       state = load();
-      state.allowance = parsed.v;
+      if(!state) return;
+      // A raise starts this week. Earlier weeks keep the number they were lived with.
+      var wk = dayKey(startOfWeek(new Date()));
+      var rates = (state.rates || []).slice();
+      var hit = false;
+      for(var i = 0; i < rates.length; i++){
+        if(rates[i].fromWeek === wk){ rates[i] = { fromWeek:wk, amount:parsed.v }; hit = true; }
+      }
+      if(!hit) rates.push({ fromWeek:wk, amount:parsed.v });
+      rates.sort(function(a, b){ return a.fromWeek < b.fromWeek ? -1 : (a.fromWeek > b.fromWeek ? 1 : 0); });
+      state.rates = rates;
       save(state);
       render();
     });
     document.getElementById('cancelAllow').addEventListener('click', render);
+  }
+
+  /* ---------- weekly infographic report ---------- */
+  var CAT_COLORS = ['#3ddc97', '#5ac8fa', '#b48ef7', '#ffcf5c', '#ff8a7a'];
+  var DAY_NAMES = ['السبت', 'الحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة'];
+  var DAY_SHORT = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'];
+  var reportOffset = 0;      // 0 = this week, 1 = last week, ...
+
+  function esc(str){
+    return String(str === null || str === undefined ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function dayName(key){
+    var d = parseDay(key);
+    return DAY_NAMES[daysSinceSat(d)] + ' ' + fmtDay(d);
+  }
+  function openReport(offset){
+    reportOffset = offset || 0;
+    screen = 'report';
+    renderReport();
+  }
+
+  function renderReport(){
+    state = load();
+    if(!state){ render(); return; }
+    var now = new Date();
+    var curStart = startOfWeek(now);
+    var totalWeeks = Math.round((curStart - parseDay(state.firstWeek)) / (7 * DAY));
+    if(totalWeeks < 0) totalWeeks = 0;
+    if(reportOffset > totalWeeks) reportOffset = totalWeeks;
+    if(reportOffset < 0) reportOffset = 0;
+
+    var start = addDays(curStart, -7 * reportOffset);
+    var st = weekStats(state, dayKey(start));
+    var prev = reportOffset < totalWeeks ? weekStats(state, dayKey(addDays(start, -7))) : null;
+
+    var pct = st.allowC > 0 ? Math.round((st.remainingC / st.allowC) * 100) : 0;
+    var badgeCls = pct >= 25 ? 'good' : (pct >= 0 ? 'mid' : 'bad');
+    var badgeTxt = pct >= 25 ? 'أداء ممتاز 🟢' : (pct >= 0 ? 'متوازن 🟡' : 'تجاوزت الحد 🔴');
+
+    /* donut */
+    var C = 2 * Math.PI * 46, off = 0, segs = '', legend = '';
+    for(var i = 0; i < CATS.length; i++){
+      var v = st.catC[i];
+      if(v <= 0) continue;
+      var len = (v / st.spentC) * C;
+      segs += '<circle cx="60" cy="60" r="46" fill="none" stroke="' + CAT_COLORS[i] + '" stroke-width="16" ' +
+              'stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" ' +
+              'stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 60 60)"/>';
+      off += len;
+      legend += '<div class="lg"><span class="dot" style="background:' + CAT_COLORS[i] + '"></span>' +
+                '<span class="nm">' + CATS[i] + '</span>' +
+                '<span class="amt">' + money(v / 100) + ' · ' + Math.round((v / st.spentC) * 100) + '%</span></div>';
+    }
+    var donut = st.spentC > 0
+      ? '<div class="donutWrap"><svg width="120" height="120" viewBox="0 0 120 120" aria-label="توزيع التصنيفات">' +
+          '<circle cx="60" cy="60" r="46" fill="none" stroke="#20272b" stroke-width="16"/>' + segs +
+          '<text x="60" y="57" text-anchor="middle" font-size="17" font-weight="700" fill="#f1f4f5">' + money(st.spentC / 100) + '</text>' +
+          '<text x="60" y="73" text-anchor="middle" font-size="9.5" fill="#8a9398">إجمالي الصرف</text></svg>' +
+          '<div class="legend">' + legend + '</div></div>'
+      : '<div class="empty">مفيش صرف متسجل الأسبوع ده.</div>';
+
+    /* 7-day bars */
+    var barMax = 0, maxIdx = -1, minIdx = -1;
+    for(var d = 0; d < 7; d++){
+      if(st.dailyC[d] > barMax){ barMax = st.dailyC[d]; maxIdx = d; }
+    }
+    var minVal = null;
+    for(var d2 = 0; d2 < 7; d2++){
+      if(minVal === null || st.dailyC[d2] < minVal){ minVal = st.dailyC[d2]; minIdx = d2; }
+    }
+    if(st.dailyC[maxIdx] === 0) maxIdx = -1;
+    var ideal = Math.round(st.allowC / 7);
+    var scaleMax = barMax > ideal ? barMax : ideal;
+    if(scaleMax <= 0) scaleMax = 1;
+    var bw = 26, gap = (300 - 7 * bw) / 6, bars = '';
+    for(var b = 0; b < 7; b++){
+      var val = st.dailyC[b];
+      var h = Math.round((val / scaleMax) * 84);
+      if(h < 4) h = 4;   // a zero day still shows a stub, so "least day" is visible
+      var x = b * (bw + gap), y = 96 - h;
+      var fill = '#3a444a';
+      if(b === maxIdx) fill = '#3ddc97';
+      else if(b === minIdx) fill = '#5ac8fa';
+      if(val === 0) fill = '#2a3237';
+      bars += '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="6" fill="' + fill + '"/>' +
+              '<text x="' + (x + bw / 2).toFixed(1) + '" y="112" text-anchor="middle" font-size="10" fill="#8a9398">' + DAY_SHORT[b] + '</text>';
+    }
+    var idealY = 96 - Math.round((ideal / scaleMax) * 84);
+    var chart = '<svg width="100%" viewBox="0 0 300 120" preserveAspectRatio="none" aria-label="صرف أيام الأسبوع">' +
+      '<line x1="0" y1="' + idealY + '" x2="300" y2="' + idealY + '" stroke="#3ddc97" stroke-width="1.2" stroke-dasharray="4 4" opacity=".5"/>' +
+      bars + '</svg>' +
+      '<div class="lg" style="margin-top:6px"><span class="dot" style="background:#3ddc97"></span><span class="nm">أعلى يوم</span>' +
+      '<span class="dot" style="background:#5ac8fa;margin-inline-start:10px"></span><span class="nm">أقل يوم</span>' +
+      '<span class="amt">الحد اليومي ' + money(ideal / 100) + '</span></div>';
+
+    /* highlights */
+    var avgC = Math.round(st.spentC / 7);
+    var hl1 = 'متوسط صرفك اليومي ' + money(avgC / 100) + ' ج.م، والحد المثالي ' + money(ideal / 100) + ' ج.م — ' +
+              (avgC > ideal ? 'أعلى بـ ' + money((avgC - ideal) / 100) + ' ج.م.' : 'جوه الحد.');
+    var topCat = 0;
+    for(var c2 = 1; c2 < CATS.length; c2++){ if(st.catC[c2] > st.catC[topCat]) topCat = c2; }
+    var hl2 = st.spentC > 0
+      ? 'أكتر بند خد منك فلوس: ' + CATS[topCat] + ' بـ ' + money(st.catC[topCat] / 100) + ' ج.م (' + Math.round((st.catC[topCat] / st.spentC) * 100) + '% من الصرف).'
+      : 'مفيش بند صرف الأسبوع ده.';
+    var diffC = prev ? (st.spentC - prev.spentC) : 0;
+    var hl3 = !prev ? 'ده أول أسبوع متسجل، فمفيش أسبوع قبله نقارن بيه.'
+      : (diffC > 0 ? 'صرفت أكتر من الأسبوع اللي فات بـ ' + money(diffC / 100) + ' ج.م.'
+        : (diffC < 0 ? 'صرفت أقل من الأسبوع اللي فات بـ ' + money(-diffC / 100) + ' ج.م. تمام.'
+          : 'صرفك زي الأسبوع اللي فات بالظبط.'));
+
+    /* transaction log */
+    var list = st.txs.slice().sort(function(a, b){
+      if(a.d === b.d) return 0;
+      return a.d < b.d ? -1 : 1;
+    }).reverse();   // newest day first, newest entry first inside a day
+    var logHtml = '';
+    for(var L = 0; L < list.length; L++){
+      var t = list[L];
+      var isInc = t.type === 'income';
+      logHtml += '<div class="logRow">' +
+        '<div class="m' + (isInc ? ' in' : '') + '">' + (isInc ? '+' : '') + money(t.a) + '</div>' +
+        '<div class="meta"><div class="nm">' + (isInc ? 'دخل إضافي' : CATS[t.c]) + '</div>' +
+        '<div class="sub">' + dayName(t.d) + (t.n ? ' — ' + esc(t.n) : '') + '</div></div>' +
+        '<button class="del" type="button" data-del="' + esc(t.id) + '" aria-label="حذف العملية">🗑️</button>' +
+        '</div>';
+    }
+    if(!logHtml) logHtml = '<div class="empty">مفيش عمليات الأسبوع ده.</div>';
+
+    var netLine = st.remainingC >= 0
+      ? 'فاضل من الأسبوع ' + money(st.remainingC / 100) + ' ج.م'
+      : 'زيادة عن الحد ' + money(-st.remainingC / 100) + ' ج.م';
+
+    app.innerHTML =
+      '<div class="wrap"><div class="rep">' +
+        '<div class="repTop">' +
+          '<button id="repPrev" type="button"' + (reportOffset >= totalWeeks ? ' disabled' : '') + '>الأسبوع السابق ◀</button>' +
+          '<button id="repThis" type="button"' + (reportOffset === 0 ? ' disabled' : '') + '>هذا الأسبوع</button>' +
+          '<button id="repNext" type="button"' + (reportOffset === 0 ? ' disabled' : '') + '>▶ الأسبوع التالي</button>' +
+        '</div>' +
+        '<div class="card"><div class="cardTitle">' + weekLabel(st.start, st.end) + '</div><div class="score">' +
+          '<div><div class="pct">' + pct + '%</div><div class="sublbl">اتحفظ من المرتب الأسبوعي</div></div>' +
+          '<span class="badge ' + badgeCls + '">' + badgeTxt + '</span>' +
+        '</div>' +
+        '<div class="sublbl" style="margin-top:12px;font-size:12px;color:#a9b3b8">' + netLine + ' · المرتب ' + money(st.allowC / 100) + ' ج.م' + (st.incomeC > 0 ? ' · دخل إضافي ' + money(st.incomeC / 100) : '') + '</div>' +
+        '</div>' +
+        '<div class="card"><div class="cardTitle">توزيع الصرف على التصنيفات</div>' + donut + '</div>' +
+        '<div class="card"><div class="cardTitle">صرف أيام الأسبوع</div>' + chart + '</div>' +
+        '<div class="card"><div class="cardTitle">رؤى سريعة</div>' +
+          '<div class="hl"><span>📈</span><span>' + hl1 + '</span></div>' +
+          '<div class="hl"><span>💸</span><span>' + hl2 + '</span></div>' +
+          '<div class="hl"><span>🔁</span><span>' + hl3 + '</span></div>' +
+        '</div>' +
+        '<div class="card"><div class="cardTitle">سجل مصروفات الأسبوع</div>' + logHtml + '</div>' +
+        '<button class="bigBtn" id="repCopy" type="button">📋 نسخ ملخص التقرير</button>' +
+        '<button class="bigBtn" id="repBack" type="button">رجوع للرئيسية</button>' +
+      '</div></div>';
+
+    document.getElementById('repPrev').addEventListener('click', function(){ if(reportOffset < totalWeeks){ reportOffset++; renderReport(); } });
+    document.getElementById('repNext').addEventListener('click', function(){ if(reportOffset > 0){ reportOffset--; renderReport(); } });
+    document.getElementById('repThis').addEventListener('click', function(){ if(reportOffset !== 0){ reportOffset = 0; renderReport(); } });
+    document.getElementById('repBack').addEventListener('click', function(){ reportOffset = 0; render(); });
+    document.getElementById('repCopy').addEventListener('click', function(){ copySummary(st, prev); });
+    var dels = app.querySelectorAll('[data-del]');
+    for(var q = 0; q < dels.length; q++){
+      dels[q].addEventListener('click', function(e){
+        var id = e.currentTarget.getAttribute('data-del');
+        if(!confirm('تحذف العملية دي من السجل؟')) return;
+        state = load();
+        if(!state) return;
+        state.txs = state.txs.filter(function(x){ return x.id !== id; });
+        save(state);
+        renderReport();
+        showToast('اتحذفت العملية');
+      });
+    }
+  }
+
+  function summaryText(st, prev){
+    var lines = [];
+    lines.push('📊 تقريري الأسبوعي — ' + weekLabel(st.start, st.end));
+    var pct = st.allowC > 0 ? Math.round((st.remainingC / st.allowC) * 100) : 0;
+    lines.push('💰 المرتب: ' + money(st.allowC / 100) + ' ج.م' + (st.incomeC > 0 ? ' (+ دخل إضافي ' + money(st.incomeC / 100) + ')' : ''));
+    lines.push('🧾 صرفت: ' + money(st.spentC / 100) + ' ج.م');
+    lines.push((st.remainingC >= 0 ? '✅ فاضل: ' : '⚠️ زيادة: ') + money(Math.abs(st.remainingC) / 100) + ' ج.م (' + pct + '%)');
+    for(var i = 0; i < CATS.length; i++){
+      if(st.catC[i] > 0) lines.push('• ' + CATS[i] + ': ' + money(st.catC[i] / 100) + ' ج.م (' + Math.round((st.catC[i] / st.spentC) * 100) + '%)');
+    }
+    var ideal = Math.round(st.allowC / 7);
+    lines.push('📅 الحد اليومي: ' + money(ideal / 100) + ' ج.م — متوسط صرفك: ' + money(Math.round(st.spentC / 7) / 100) + ' ج.م');
+    if(prev){
+      var diffC = st.spentC - prev.spentC;
+      lines.push(diffC > 0 ? '📈 صرفت أكتر من الأسبوع اللي فات بـ ' + money(diffC / 100) + ' ج.م'
+                           : (diffC < 0 ? '📉 صرفت أقل بـ ' + money(-diffC / 100) + ' ج.م' : '🔁 نفس صرف الأسبوع اللي فات'));
+    }
+    return lines.join('\n');
+  }
+
+  function copySummary(st, prev){
+    var txt = summaryText(st, prev);
+    var done = function(){ showToast('اتنسخ ملخص التقرير'); };
+    var fallback = function(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        done();
+      }catch(e){ showToast('مش قادر أنسخ هنا، جرّب من المتصفح'); }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    }else fallback();
   }
 
   /* ---------- keep the numbers honest over time ---------- */
@@ -580,6 +1017,9 @@
     CATS: CATS, compute: compute, money: money, dayKey: dayKey, startOfWeek: startOfWeek,
     load: load, save: save, render: render, commit: commit, openSheet: openSheet,
     readAmount: readAmount, normalize: normalize,
+    weekStats: weekStats, allowanceC: allowanceC, openReport: openReport, renderReport: renderReport,
+    copySummary: copySummary, summaryText: summaryText, backupBar: backupBar,
+    setScreen: function(v){ screen = v; },
     getState: function(){ return load(); }
   };
 })();
