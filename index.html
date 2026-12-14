@@ -119,11 +119,13 @@
     position:fixed;inset-inline:0;bottom:0;z-index:50;
     background:var(--card-2);border-radius:26px 26px 0 0;
     padding:18px 18px calc(20px + env(safe-area-inset-bottom));
-    transform:translateY(102%);transition:transform .24s cubic-bezier(.32,.72,0,1);
+    transform:translateY(102%);
+    visibility:hidden;
+    transition:transform .24s cubic-bezier(.32,.72,0,1),visibility 0s linear .24s;
     box-shadow:0 -12px 40px rgba(0,0,0,.45);
     max-width:520px;margin-inline:auto;
   }
-  .sheet.on{transform:translateY(0)}
+  .sheet.on{transform:translateY(0);visibility:visible;transition:transform .24s cubic-bezier(.32,.72,0,1),visibility 0s linear 0s}
   .sheet .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
   .sheet .top h2{font-size:15px;margin:0;font-weight:650}
   .sheet .x{background:none;border:0;color:var(--muted);font-size:24px;line-height:1;padding:4px 6px;cursor:pointer}
@@ -253,7 +255,9 @@
       var d = validDay(t.d);
       var a = (typeof t.a === 'number' && isFinite(t.a)) ? Math.round(t.a * 100) / 100 : 0;
       if(!d || !(a > 0) || a > MAX_AMOUNT) continue;
-      txs.push({ id:String(t.id || Math.random().toString(36).slice(2)), d:d, a:a, c:(t.c|0) });
+      var c = t.c | 0;
+      if(c < 0 || c >= CATS.length) c = 0;   // a stale category in a backup must not break the list
+      txs.push({ id:String(t.id || Math.random().toString(36).slice(2)), d:d, a:a, c:c });
     }
     return { v:(s.v|0) || 1, allowance:Math.round(s.allowance * 100) / 100, firstWeek:first, txs:txs };
   }
@@ -504,17 +508,23 @@
     if(!f) return;
     var r = new FileReader();
     r.onload = function(){
-      var ok = false, dropped = 0;
+      var s = null, dropped = 0;
       try{
         var data = JSON.parse(String(r.result));
         if(data && typeof data === 'object' && Array.isArray(data.txs)){
-          var s = normalize({ allowance:data.allowance, firstWeek:data.firstWeek, txs:data.txs });
-          if(s){ save(s); ok = true; dropped = data.txs.length - s.txs.length; }
+          s = normalize({ allowance:data.allowance, firstWeek:data.firstWeek, txs:data.txs });
+          if(s) dropped = data.txs.length - s.txs.length;
         }
       }catch(e){}
+      if(!s){ fileIn.value = ''; render(); showToast('الملف مش صالح'); return; }
+      if(!confirm('استيراد الملف ده هيمسح البيانات الحالية ويحط مكانها بيانات النسخة الاحتياطية. متأكد؟')){
+        fileIn.value = '';
+        return;                              // cancelled: the current data stays exactly as it was
+      }
+      save(s);
       fileIn.value = '';
       render();
-      showToast(ok ? (dropped > 0 ? 'رجعت البيانات، ' + dropped + ' سطر مش صالح اتشال' : 'رجعت كل البيانات') : 'الملف مش صالح');
+      showToast(dropped > 0 ? 'رجعت البيانات، ' + dropped + ' سطر مش صالح اتشال' : 'رجعت كل البيانات');
     };
     r.readAsText(f);
   });
@@ -533,6 +543,8 @@
         '<p class="hint"><button id="cancelAllow" style="background:none;border:0;color:#8a9398;font:inherit;text-decoration:underline;padding:0;cursor:pointer">رجوع</button></p>' +
       '</div>';
     var inp = document.getElementById('allowIn');
+    inp.focus();
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') document.getElementById('saveAllow').click(); });
     document.getElementById('saveAllow').addEventListener('click', function(){
       var parsed = readAmount(inp.value);
       if(!parsed.v){ inp.focus(); showToast(parsed.big ? 'الرقم ده كبير أوي' : (parsed.bad ? 'الرقم مش مفهوم' : 'اكتب المرتب الأول')); return; }
