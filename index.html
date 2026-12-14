@@ -853,22 +853,27 @@
     for(var b = 0; b < 7; b++){
       var val = st.dailyC[b];
       var h = Math.round((val / scaleMax) * 84);
-      if(h < 4) h = 4;   // a zero day still shows a stub, so "least day" is visible
+      if(h < 6) h = 6;   // a zero day keeps a visible stub so its colour can be seen
       var x = b * (bw + gap), y = 96 - h;
-      var fill = '#3a444a';
+      // the least-spending day keeps its own colour even when it spent nothing,
+      // so the legend below actually points at a bar
+      var fill = (val === 0) ? '#2a3237' : '#3a444a';
+      if(b === minIdx) fill = '#5ac8fa';
       if(b === maxIdx) fill = '#3ddc97';
-      else if(b === minIdx) fill = '#5ac8fa';
-      if(val === 0) fill = '#2a3237';
       bars += '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="6" fill="' + fill + '"/>' +
+              (val > 0 ? '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 3) + '" text-anchor="middle" font-size="8.5" fill="#8a9398">' + money(val / 100) + '</text>' : '') +
               '<text x="' + (x + bw / 2).toFixed(1) + '" y="112" text-anchor="middle" font-size="10" fill="#8a9398">' + DAY_SHORT[b] + '</text>';
     }
     var idealY = 96 - Math.round((ideal / scaleMax) * 84);
     var chart = '<svg width="100%" viewBox="0 0 300 120" preserveAspectRatio="none" aria-label="صرف أيام الأسبوع">' +
       '<line x1="0" y1="' + idealY + '" x2="300" y2="' + idealY + '" stroke="#3ddc97" stroke-width="1.2" stroke-dasharray="4 4" opacity=".5"/>' +
       bars + '</svg>' +
-      '<div class="lg" style="margin-top:6px"><span class="dot" style="background:#3ddc97"></span><span class="nm">أعلى يوم</span>' +
-      '<span class="dot" style="background:#5ac8fa;margin-inline-start:10px"></span><span class="nm">أقل يوم</span>' +
-      '<span class="amt">الحد اليومي ' + money(ideal / 100) + '</span></div>';
+      '<div class="lg" style="margin-top:8px;flex-wrap:wrap">' +
+        '<span class="dot" style="background:#3ddc97"></span><span class="nm">أعلى يوم: ' +
+          (maxIdx >= 0 ? DAY_NAMES[maxIdx] + ' ' + money(st.dailyC[maxIdx] / 100) + ' ج.م' : 'مفيش صرف') + '</span>' +
+        '<span class="dot" style="background:#5ac8fa;margin-inline-start:10px"></span><span class="nm">أقل يوم: ' +
+          DAY_NAMES[minIdx] + ' ' + money(st.dailyC[minIdx] / 100) + ' ج.م</span>' +
+        '<span class="amt">الحد اليومي ' + money(ideal / 100) + '</span></div>';
 
     /* highlights */
     var avgC = Math.round(st.spentC / 7);
