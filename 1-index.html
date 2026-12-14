@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e10">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مصروفي">
+<title>مصروفي</title>
+<style>
+  :root{
+    --bg:#0c0e10;
+    --card:#15181b;
+    --card-2:#1a1e21;
+    --line:#242a2e;
+    --text:#f1f4f5;
+    --muted:#8a9398;
+    --accent:#3ddc97;
+    --accent-ink:#05130c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 70% at 50% -10%, #16211c 0%, rgba(12,14,16,0) 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    min-height:100dvh;
+    -webkit-font-smoothing:antialiased;
+    overscroll-behavior-y:contain;
+  }
+  .wrap{
+    max-width:520px;margin:0 auto;
+    min-height:100dvh;display:flex;flex-direction:column;
+    padding:20px 20px calc(150px + env(safe-area-inset-bottom));
+  }
+  .body{flex:1;display:flex;flex-direction:column;padding-top:min(7vh,80px)}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .brand{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--text)}
+  .week{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .hero{margin-top:8px}
+  .hero .label{font-size:13px;color:var(--muted)}
+  .hero .amount{
+    margin-top:6px;display:flex;align-items:flex-start;gap:6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .hero .num{font-size:60px;font-weight:700;line-height:1;letter-spacing:-1.5px}
+  .hero .cur{font-size:16px;font-weight:600;color:var(--muted);margin-top:8px}
+  .hero.neg .num{color:#ff8a7a}
+
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .v{margin-top:6px;font-size:23px;font-weight:650;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:5px}
+  .stat .v small{font-size:12px;font-weight:500;color:var(--muted)}
+  .stat.hero2 .v{color:var(--accent)}
+
+  .saved{
+    margin-top:12px;background:linear-gradient(180deg,rgba(61,220,151,.10),rgba(61,220,151,.04));
+    border:1px solid rgba(61,220,151,.22);border-radius:18px;padding:14px 16px;
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  }
+  .saved .k{font-size:12.5px;color:#a9c9bb}
+  .saved .v{font-size:19px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  .saved .v small{font-size:11px;font-weight:500;color:#7fb39b;margin-inline-start:3px}
+
+  footer.tools{
+    margin-top:26px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
+  }
+  footer.tools button{
+    background:none;border:0;padding:10px 2px;color:var(--muted);
+    font:inherit;font-size:12.5px;text-decoration:underline;text-decoration-style:dotted;
+    text-underline-offset:4px;cursor:pointer;
+  }
+  footer.tools button:active{color:var(--text)}
+
+  .fab{
+    position:fixed;inset-inline:18px;bottom:calc(18px + env(safe-area-inset-bottom));
+    height:58px;border:0;border-radius:18px;background:var(--accent);color:var(--accent-ink);
+    font:inherit;font-size:17px;font-weight:700;letter-spacing:.2px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 10px 30px rgba(61,220,151,.22);
+    cursor:pointer;max-width:484px;margin-inline:auto;
+  }
+  .fab:active{transform:translateY(1px)}
+  .fab .plus{font-size:21px;font-weight:600;line-height:1;margin-top:-2px}
+
+  /* setup */
+  .setup{padding-top:40px}
+  .setup h1{font-size:26px;margin:0 0 10px;font-weight:700}
+  .setup p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 22px}
+  .setup input{
+    width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px;color:var(--text);font:inherit;font-size:30px;font-weight:700;
+    text-align:center;font-variant-numeric:tabular-nums;outline:none;
+  }
+  .setup input:focus{border-color:rgba(61,220,151,.5)}
+  .setup .go{
+    width:100%;margin-top:14px;height:56px;border:0;border-radius:16px;
+    background:var(--accent);color:var(--accent-ink);font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;
+  }
+  .setup .hint{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.8}
+
+  /* sheet */
+  .scrim{
+    position:fixed;inset:0;background:rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:40;
+  }
+  .scrim.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;inset-inline:0;bottom:0;z-index:50;
+    background:var(--card-2);border-radius:26px 26px 0 0;
+    padding:18px 18px calc(20px + env(safe-area-inset-bottom));
+    transform:translateY(102%);transition:transform .24s cubic-bezier(.32,.72,0,1);
+    box-shadow:0 -12px 40px rgba(0,0,0,.45);
+    max-width:520px;margin-inline:auto;
+  }
+  .sheet.on{transform:translateY(0)}
+  .sheet .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .sheet .top h2{font-size:15px;margin:0;font-weight:650}
+  .sheet .x{background:none;border:0;color:var(--muted);font-size:24px;line-height:1;padding:4px 6px;cursor:pointer}
+  #amount{
+    width:100%;background:#0e1113;border:1px solid var(--line);border-radius:18px;
+    padding:16px;color:var(--text);font:inherit;font-size:36px;font-weight:700;
+    text-align:center;font-variant-numeric:tabular-nums;outline:none;
+    letter-spacing:-.5px;
+  }
+  #amount:focus{border-color:rgba(61,220,151,.45)}
+  #amount::placeholder{color:#39424a;font-weight:600}
+  .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .cat{
+    height:54px;border-radius:15px;background:var(--card);border:1px solid var(--line);
+    color:var(--text);font:inherit;font-size:15px;font-weight:600;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cat:active,.cat.hit{background:rgba(61,220,151,.16);border-color:rgba(61,220,151,.45);color:#dffbec}
+  .cats .cat.wide{grid-column:1 / -1}
+
+  /* toast */
+  .toast{
+    position:fixed;inset-inline:18px;bottom:calc(88px + env(safe-area-inset-bottom));
+    max-width:484px;margin-inline:auto;z-index:60;
+    background:#20262a;border:1px solid #2c3439;border-radius:16px;
+    padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.4);
+    opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s,transform .18s;
+  }
+  .toast.on{opacity:1;transform:translateY(0);pointer-events:auto}
+  .toast button{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;padding:4px}
+  .hidden{display:none !important}
+  .warn{
+    margin-top:16px;background:rgba(255,138,122,.10);border:1px solid rgba(255,138,122,.3);
+    color:#ffb3a8;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.7;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="top"><h2>صرف جديد</h2><button class="x" id="closeSheet" aria-label="إغلاق">&times;</button></div>
+  <input id="amount" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="0" aria-label="المبلغ">
+  <div class="cats" id="cats"></div>
+</div>
+<div class="toast" id="toast"><span id="toastText"></span><button id="undo">تراجع</button></div>
+<input type="file" id="fileIn" accept="application/json,.json" class="hidden">
+
+<script>
+(function(){
+  'use strict';
+
+  var CATS = ['أكل','مواصلات','دراسة','خروجة','تاني'];
+  var KEY = 'money.v1';
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var DAY = 86400000;
+  var MAX_AMOUNT = 1000000; // 1,000,000 ج.م — anything above is a typo, not an expense
+
+  /* ---------- input ---------- */
+  // Arabic-Indic (٠-٩) and Persian (۰-۹) digits, plus the Arabic decimal separator,
+  // are what an Arabic phone keypad types. Convert before parsing or the number is lost.
+  function toLatinDigits(raw){
+    return String(raw === null || raw === undefined ? '' : raw)
+      .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/\u066B/g, '.')
+      .replace(/[\u066C,\u060C\s]/g, '');
+  }
+  function readAmount(raw){
+    var str = toLatinDigits(raw).replace(/[^\d.]/g, '');
+    if(!str) return { v:0 };
+    var v = parseFloat(str);
+    if(!isFinite(v)) return { v:0, big:true };
+    v = Math.round(v * 100) / 100;
+    if(v > MAX_AMOUNT) return { v:0, big:true };
+    if(!(v > 0)) return { v:0 };
+    return { v:v };
+  }
+
+  /* ---------- storage ---------- */
+  var mem = null; // fallback when localStorage is unavailable
+  var storageOK = (function(){
+    try{ localStorage.setItem('money.probe','1'); localStorage.removeItem('money.probe'); return true; }
+    catch(e){ return false; }
+  })();
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      // storage can be blocked (or reject a write) and hand back null while the
+      // page still holds the state in memory — never treat that as "no data".
+      if(raw === null) return normalize(mem);
+      return normalize(JSON.parse(raw)) || normalize(mem);
+    }catch(e){ return normalize(mem); }
+  }
+  function save(s){
+    mem = s;
+    try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
+  }
+  // A real calendar day, returned as the padded YYYY-MM-DD key, or null.
+  function validDay(str){
+    if(typeof str !== 'string') return null;
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(str.replace(/\s/g, ''));
+    if(!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if(mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(y, mo - 1, d);
+    if(dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dayKey(dt);
+  }
+  function normalize(s){
+    if(!s || typeof s !== 'object') return null;
+    if(typeof s.allowance !== 'number' || !isFinite(s.allowance)) return null;
+    if(!(s.allowance > 0) || s.allowance > MAX_AMOUNT) return null;
+    var first = validDay(s.firstWeek);
+    if(!first) return null;                       // a broken start date makes every number NaN
+    if(!Array.isArray(s.txs)) return null;        // a backup always carries a list; a partial file is not a backup
+    var txs = [];
+    for(var i = 0; i < s.txs.length; i++){
+      var t = s.txs[i];
+      if(!t || typeof t !== 'object') continue;
+      var d = validDay(t.d);
+      var a = (typeof t.a === 'number' && isFinite(t.a)) ? Math.round(t.a * 100) / 100 : 0;
+      if(!d || !(a > 0) || a > MAX_AMOUNT) continue;
+      txs.push({ id:String(t.id || Math.random().toString(36).slice(2)), d:d, a:a, c:(t.c|0) });
+    }
+    return { v:(s.v|0) || 1, allowance:Math.round(s.allowance * 100) / 100, firstWeek:first, txs:txs };
+  }
+
+  /* ---------- dates ---------- */
+  function midnight(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  // Saturday = start of week. getDay(): Sun 0 ... Sat 6
+  function daysSinceSat(d){ return (d.getDay() + 1) % 7; }
+  function startOfWeek(d){
+    var c = midnight(d);
+    c.setDate(c.getDate() - daysSinceSat(c));
+    return c;
+  }
+  function parseDay(key){
+    var p = key.split('-');
+    return new Date(+p[0], (+p[1]) - 1, +p[2]);
+  }
+  function dayKey(d){
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+  }
+  function addDays(d, n){ var c = midnight(d); c.setDate(c.getDate() + n); return c; }
+  function fmtDay(d){ return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+  function weekLabel(a, b){
+    if(a.getMonth() === b.getMonth()){
+      return 'من ' + a.getDate() + ' إلى ' + b.getDate() + ' ' + MONTHS[a.getMonth()];
+    }
+    return 'من ' + fmtDay(a) + ' إلى ' + fmtDay(b);
+  }
+
+  /* ---------- the numbers ---------- */
+  function compute(s, now){
+    now = now || new Date();
+    var first = parseDay(s.firstWeek);
+    var curStart = startOfWeek(now);
+    var weeks = Math.round((curStart - first) / (7 * DAY));
+    if(weeks < 0) weeks = 0;
+
+    var curKey = dayKey(curStart);
+    var curEndKey = dayKey(addDays(curStart, 6));
+    // work in piastres (whole cents) so float error cannot lose a pound
+    var allowC = Math.round(s.allowance * 100);
+    var spentThisWeekC = 0, spentBeforeC = 0;
+    for(var i = 0; i < s.txs.length; i++){
+      var t = s.txs[i];
+      if(t.d < s.firstWeek) continue;          // before the tracker started
+      if(t.d > curEndKey) continue;            // dated after this week: it counts in its own week
+      var aC = Math.round(t.a * 100);
+      if(t.d >= curKey) spentThisWeekC += aC;  // this week
+      else spentBeforeC += aC;
+    }
+
+    var savedC = allowC * weeks - spentBeforeC;      // banked from finished weeks
+    var remainingC = allowC + savedC - spentThisWeekC;
+    var daysLeft = 7 - daysSinceSat(now);            // today counts, never 0
+    var perDay = remainingC > 0 ? Math.floor(remainingC / (daysLeft * 100)) : 0;
+    var saved = savedC / 100;
+    var remaining = remainingC / 100;
+    var spentThisWeek = spentThisWeekC / 100;
+
+    return {
+      weeks: weeks, daysLeft: daysLeft, remaining: remaining, perDay: perDay,
+      saved: saved, spentThisWeek: spentThisWeek, curStart: curStart,
+      curEnd: addDays(curStart, 6)
+    };
+  }
+
+  function money(n){
+    var neg = n < 0, v = Math.abs(n);
+    var out = (Math.round(v * 100) / 100);
+    var str = (out % 1 === 0) ? String(out) : out.toFixed(2);
+    var parts = str.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + parts.join('.');
+  }
+
+  /* ---------- ui state ---------- */
+  var state = null;
+  var app = document.getElementById('app');
+  var sheet = document.getElementById('sheet');
+  var scrim = document.getElementById('scrim');
+  var amountEl = document.getElementById('amount');
+  var catsEl = document.getElementById('cats');
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var undoBtn = document.getElementById('undo');
+  var lastAdded = null;
+  var toastTimer = null;
+
+  var screen = 'home';
+  function render(){
+    screen = 'home';
+    state = load();
+    if(!state){ renderSetup(); return; }
+    var now = new Date();
+    var c = compute(state, now);
+    var negClass = c.remaining < 0 ? ' neg' : '';
+
+    app.innerHTML =
+      '<div class="wrap">' +
+        '<header>' +
+          '<span class="brand">مصروفي</span>' +
+          '<span class="week">' + weekLabel(c.curStart, c.curEnd) + '</span>' +
+        '</header>' +
+        (storageOK ? '' : '<div class="warn">المتصفح ده مش بيحفظ البيانات. افتح الملف في Chrome أو Safari عشان الأرقام تفضل محفوظة.</div>') +
+        '<div class="body">' +
+        '<section class="hero' + negClass + '">' +
+          '<div class="label">باقي معاك</div>' +
+          '<div class="amount"><span class="num" id="remainingNum">' + money(c.remaining) + '</span><span class="cur">ج.م</span></div>' +
+        '</section>' +
+        '<section class="row2">' +
+          '<div class="stat"><div class="k">فاضل في الأسبوع</div><div class="v">' + c.daysLeft + ' <small>' + (c.daysLeft === 1 ? 'يوم' : 'أيام') + '</small></div></div>' +
+          '<div class="stat hero2"><div class="k">تقدر تصرف النهاردة</div><div class="v">' + money(c.perDay) + ' <small>ج.م</small></div></div>' +
+        '</section>' +
+        '<section class="saved"><span class="k">وفّرت من الأول</span><span class="v">' + money(c.saved) + '<small>ج.م</small></span></section>' +
+        '<footer class="tools">' +
+          '<button id="btnExport">تصدير نسخة</button>' +
+          '<button id="btnImport">استيراد</button>' +
+          '<button id="btnAllow">تعديل المرتب (' + money(state.allowance) + ')</button>' +
+        '</footer>' +
+        '</div>' +
+      '</div>' +
+      '<button class="fab" id="fab"><span class="plus">+</span> صرف</button>';
+
+    document.getElementById('fab').addEventListener('click', openSheet);
+    document.getElementById('btnExport').addEventListener('click', doExport);
+    document.getElementById('btnImport').addEventListener('click', function(){
+      document.getElementById('fileIn').click();
+    });
+    document.getElementById('btnAllow').addEventListener('click', editAllowance);
+  }
+
+  function renderSetup(){
+    app.innerHTML =
+      '<div class="wrap setup">' +
+        '<h1>مصروفي</h1>' +
+        '<p>المرتب الأسبوعي اللي بتاخده كام؟</p>' +
+        '<input id="allowIn" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="1000" aria-label="المرتب الأسبوعي">' +
+        '<button class="go" id="startBtn">يلا نبدأ</button>' +
+        '<p class="hint">الأسبوع بيبدأ السبت ويخلص الجمعة. اللي يفضل معاك بيتحول للأسبوع اللي بعده، واللي تصرفه بيتسجل على تليفونك بس.</p>' +
+      '</div>';
+    var inp = document.getElementById('allowIn');
+    document.getElementById('startBtn').addEventListener('click', function(){
+      var parsed = readAmount(inp.value);
+      if(!parsed.v){ inp.focus(); return; }
+      save({ v:1, allowance:parsed.v, firstWeek: dayKey(startOfWeek(new Date())), txs: [] });
+      render();
+    });
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') document.getElementById('startBtn').click(); });
+  }
+
+  /* ---------- add expense ---------- */
+  function openSheet(){
+    amountEl.value = '';
+    buildCats();
+    scrim.classList.add('on');
+    sheet.classList.add('on');
+    sheet.setAttribute('aria-hidden', 'false');
+    setTimeout(function(){ amountEl.focus(); }, 60);
+  }
+  function closeSheet(){
+    scrim.classList.remove('on');
+    sheet.classList.remove('on');
+    sheet.setAttribute('aria-hidden', 'true');
+  }
+  function buildCats(){
+    catsEl.innerHTML = '';
+    CATS.forEach(function(name, i){
+      var b = document.createElement('button');
+      b.className = 'cat' + (i === CATS.length - 1 && CATS.length % 2 ? ' wide' : '');
+      b.type = 'button';
+      b.textContent = name;
+      b.setAttribute('data-cat', String(i));
+      b.addEventListener('click', function(){ commit(i); });
+      catsEl.appendChild(b);
+    });
+  }
+  function commit(catIdx){
+    var parsed = readAmount(amountEl.value);
+    if(!parsed.v){
+      amountEl.focus();
+      if(parsed.big) showToast('المبلغ ده كبير أوي');
+      return;
+    }
+    var v = parsed.v;
+    state = load();
+    if(!state) return;
+    var tx = { id: Math.random().toString(36).slice(2), d: dayKey(new Date()), a: v, c: catIdx };
+    state.txs.push(tx);
+    save(state);
+    lastAdded = tx;
+    closeSheet();
+    render();
+    showToast('اتسجل ' + money(v) + ' ج.م — ' + CATS[catIdx]);
+  }
+  function showToast(text){
+    toastText.textContent = text;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 4500);
+  }
+  function hideToast(){ toast.classList.remove('on'); lastAdded = null; }
+  undoBtn.addEventListener('click', function(){
+    if(!lastAdded) return;
+    state = load();
+    if(state){
+      state.txs = state.txs.filter(function(t){ return t.id !== lastAdded.id; });
+      save(state);
+    }
+    hideToast();
+    render();
+  });
+  document.getElementById('closeSheet').addEventListener('click', closeSheet);
+  scrim.addEventListener('click', closeSheet);
+  amountEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); amountEl.blur(); }
+  });
+
+  /* ---------- backup ---------- */
+  function doExport(){
+    state = load();
+    if(!state) return;
+    var payload = JSON.stringify({ app:'mousrafi', v:1, exportedAt:new Date().toISOString(), allowance:state.allowance, firstWeek:state.firstWeek, txs:state.txs }, null, 1);
+    var blob = new Blob([payload], { type:'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'mousrafi-' + dayKey(new Date()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+    showToast('اتعمل ملف النسخة الاحتياطية');
+  }
+  var fileIn = document.getElementById('fileIn');
+  fileIn.addEventListener('change', function(){
+    var f = fileIn.files && fileIn.files[0];
+    if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      var ok = false, dropped = 0;
+      try{
+        var data = JSON.parse(String(r.result));
+        if(data && typeof data === 'object' && Array.isArray(data.txs)){
+          var s = normalize({ allowance:data.allowance, firstWeek:data.firstWeek, txs:data.txs });
+          if(s){ save(s); ok = true; dropped = data.txs.length - s.txs.length; }
+        }
+      }catch(e){}
+      fileIn.value = '';
+      render();
+      showToast(ok ? (dropped > 0 ? 'رجعت البيانات، ' + dropped + ' سطر مش صالح اتشال' : 'رجعت كل البيانات') : 'الملف مش صالح');
+    };
+    r.readAsText(f);
+  });
+
+  function editAllowance(){
+    screen = 'edit';
+    state = load();
+    if(!state) return;
+    var cur = state.allowance;
+    app.innerHTML =
+      '<div class="wrap setup">' +
+        '<h1>المرتب الأسبوعي</h1>' +
+        '<p>عدّل الرقم لو اتغيّر. الحسابات اللي فاتت هتتعامل بالرقم الجديد من أول أسبوع.</p>' +
+        '<input id="allowIn" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="' + cur + '" aria-label="المرتب الأسبوعي">' +
+        '<button class="go" id="saveAllow">حفظ</button>' +
+        '<p class="hint"><button id="cancelAllow" style="background:none;border:0;color:#8a9398;font:inherit;text-decoration:underline;padding:0;cursor:pointer">رجوع</button></p>' +
+      '</div>';
+    var inp = document.getElementById('allowIn');
+    document.getElementById('saveAllow').addEventListener('click', function(){
+      var parsed = readAmount(inp.value);
+      if(!parsed.v){ inp.focus(); return; }
+      state = load();
+      state.allowance = parsed.v;
+      save(state);
+      render();
+    });
+    document.getElementById('cancelAllow').addEventListener('click', render);
+  }
+
+  /* ---------- keep the numbers honest over time ---------- */
+  // The week can roll over, or midnight pass, while the app sits in the background
+  // or stays open. Recompute from storage when it comes back, and once the day changes.
+  function refreshIfStale(){
+    if(screen !== 'home') return;      // never wipe a form the user is filling in
+    render();
+  }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) refreshIfStale(); });
+  window.addEventListener('focus', refreshIfStale);
+  window.addEventListener('pageshow', refreshIfStale);
+  var lastSeenDay = dayKey(new Date());
+  setInterval(function(){
+    var k = dayKey(new Date());
+    if(k !== lastSeenDay){ lastSeenDay = k; refreshIfStale(); }
+  }, 30000);
+
+  /* ---------- go ---------- */
+  render();
+
+  // exposed for verification only
+  window.APP = {
+    CATS: CATS, compute: compute, money: money, dayKey: dayKey, startOfWeek: startOfWeek,
+    load: load, save: save, render: render, commit: commit, openSheet: openSheet,
+    getState: function(){ return load(); }
+  };
+})();
+</script>
+<script>
+/* PWA: register the offline shell worker. Fails silently in file:// and older browsers. */
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
